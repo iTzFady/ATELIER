@@ -43,24 +43,36 @@ const PROJECTS = [
   {
     name: "The Luma Residence",
     place: "Comporta, Portugal",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/project-luma-1000.webp",
+    srcSet:
+      "/images/project-luma-600.webp 600w, /images/project-luma-1000.webp 1000w, /images/project-luma-1400.webp 1400w",
+    sizes: "(min-width: 1024px) 55vw, 100vw",
+    width: 1000,
+    height: 1250,
     aspect: "aspect-[4/5]",
     note: "A study in light and limestone",
   },
   {
     name: "Casa del Sol",
     place: "Mallorca, Spain",
-    image:
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/project-sol-900.webp",
+    srcSet:
+      "/images/project-sol-600.webp 600w, /images/project-sol-900.webp 900w, /images/project-sol-1200.webp 1200w",
+    sizes: "(min-width: 1024px) 40vw, 100vw",
+    width: 900,
+    height: 675,
     aspect: "aspect-[5/4]",
     note: "Where interior meets horizon",
   },
   {
     name: "The Dune House",
     place: "Algarve, Portugal",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/project-dune-900.webp",
+    srcSet:
+      "/images/project-dune-600.webp 600w, /images/project-dune-900.webp 900w, /images/project-dune-1200.webp 1200w",
+    sizes: "(min-width: 1024px) 40vw, 100vw",
+    width: 900,
+    height: 675,
     aspect: "aspect-[4/5]",
     note: "Calm, grounded, elemental",
   },
@@ -70,14 +82,22 @@ const MATERIALS = [
   {
     title: "Portuguese limestone",
     text: "Hand-selected blocks, cut to honor the stone's natural grain. Each surface carries the memory of its origin.",
-    image:
-      "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/material-stone-900.webp",
+    srcSet:
+      "/images/material-stone-600.webp 600w, /images/material-stone-900.webp 900w, /images/material-stone-1200.webp 1200w",
+    sizes: "(min-width: 768px) 50vw, 100vw",
+    width: 900,
+    height: 1125,
   },
   {
     title: "Brushed oak & bronze",
     text: "Warm timber joinery paired with patinated bronze details, crafted by local ateliers to age with grace.",
-    image:
-      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/material-oak-900.webp",
+    srcSet:
+      "/images/material-oak-600.webp 600w, /images/material-oak-900.webp 900w, /images/material-oak-1200.webp 1200w",
+    sizes: "(min-width: 768px) 50vw, 100vw",
+    width: 900,
+    height: 1125,
   },
 ];
 
@@ -1103,7 +1123,11 @@ function App() {
       >
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
+            src="/images/hero-1600.webp"
+            srcSet="/images/hero-800.webp 800w, /images/hero-1200.webp 1200w, /images/hero-1600.webp 1600w, /images/hero-2000.webp 2000w"
+            sizes="100vw"
+            width={1600}
+            height={1067}
             alt="A sculptural modern residence bathed in warm evening light, surrounded by landscape"
             className="w-full h-full object-cover object-[center_40%]"
             fetchPriority="high"
@@ -1118,9 +1142,9 @@ function App() {
             <p className="hero-fade hero-fade-d1 text-paper/75 text-[12px] sm:text-[13px] tracking-[0.28em] uppercase mb-6 sm:mb-8 font-sans">
               Architectural Development
             </p>
-            <h1 className="hero-fade hero-fade-d2 font-serif text-paper text-[52px] leading-[0.88] sm:text-[76px] md:text-[96px] lg:text-[128px] xl:text-[148px] tracking-[-0.03em] font-normal m-0">
+            <h1 className="hero-fade hero-fade-d2 font-serif text-paper text-[clamp(2.4rem,11.5vw,9.25rem)] leading-[0.88] tracking-[-0.03em] font-normal m-0">
               <span className="block">SPACE.</span>
-              <span className="block pl-[0.12em] sm:pl-[0.28em] italic font-normal">
+              <span className="block pl-[0.06em] sm:pl-[0.28em] italic font-normal">
                 REIMAGINED.
               </span>
             </h1>
@@ -1236,7 +1260,11 @@ function App() {
               <div className="relative">
                 <div className="aspect-[4/5] overflow-hidden bg-stone">
                   <img
-                    src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80"
+                    src="/images/philosophy-900.webp"
+                    srcSet="/images/philosophy-600.webp 600w, /images/philosophy-900.webp 900w, /images/philosophy-1200.webp 1200w"
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    width={900}
+                    height={1125}
                     alt="Sunlit architectural interior with warm stone surfaces and clean lines"
                     className="w-full h-full object-cover"
                     loading="lazy"
@@ -1285,6 +1313,10 @@ function App() {
                 <div className="overflow-hidden bg-stone aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
                   <img
                     src={PROJECTS[0].image}
+                    srcSet={PROJECTS[0].srcSet}
+                    sizes={PROJECTS[0].sizes}
+                    width={PROJECTS[0].width}
+                    height={PROJECTS[0].height}
                     alt="The Luma Residence: a modern architectural living space with warm light and natural materials"
                     className="w-full h-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                     loading="lazy"
@@ -1318,6 +1350,10 @@ function App() {
                   <div className="overflow-hidden bg-stone aspect-[4/3]">
                     <img
                       src={PROJECTS[1].image}
+                      srcSet={PROJECTS[1].srcSet}
+                      sizes={PROJECTS[1].sizes}
+                      width={PROJECTS[1].width}
+                      height={PROJECTS[1].height}
                       alt="Casa del Sol: open living interior with natural light and minimalist furnishings"
                       className="w-full h-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                       loading="lazy"
@@ -1349,6 +1385,10 @@ function App() {
                   <div className="overflow-hidden bg-stone aspect-[4/3]">
                     <img
                       src={PROJECTS[2].image}
+                      srcSet={PROJECTS[2].srcSet}
+                      sizes={PROJECTS[2].sizes}
+                      width={PROJECTS[2].width}
+                      height={PROJECTS[2].height}
                       alt="The Dune House: serene minimalist interior with soft textures and warm tones"
                       className="w-full h-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                       loading="lazy"
@@ -1379,7 +1419,11 @@ function App() {
       <section className="relative bg-ink text-paper">
         <div className="relative h-[70vh] sm:h-[78vh] lg:h-[88vh] min-h-[520px] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
+            src="/images/dusk-1600.webp"
+            srcSet="/images/dusk-800.webp 800w, /images/dusk-1200.webp 1200w, /images/dusk-1600.webp 1600w, /images/dusk-2000.webp 2000w"
+            sizes="100vw"
+            width={1600}
+            height={900}
             alt="A modern sculptural residence at dusk, its windows glowing warmly against the landscape"
             className="w-full h-full object-cover object-center"
             loading="lazy"
@@ -1432,7 +1476,7 @@ function App() {
               </p>
 
               <div
-                className="mt-10 flex lg:flex-col gap-2 sm:gap-3"
+                className="mt-10 grid grid-cols-3 gap-2 sm:gap-3 lg:flex lg:flex-col"
                 role="tablist"
                 aria-label="Floor levels"
               >
@@ -1446,22 +1490,22 @@ function App() {
                       aria-controls="floorplan-panel"
                       id={`floor-tab-${f.key}`}
                       onClick={() => setActiveFloor(f.key)}
-                      className={`group flex items-center gap-4 sm:gap-5 py-3 sm:py-4 text-left transition-colors duration-300 border-b ${
+                      className={`group flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-5 py-3 sm:py-4 text-left transition-colors duration-300 border-b min-w-0 ${
                         active
                           ? "border-ink text-ink"
                           : "border-line text-ink-muted hover:text-ink"
                       }`}
                     >
                       <span
-                        className={`text-[11px] tracking-[0.18em] uppercase w-14 sm:w-16 ${active ? "text-bronze" : "text-taupe"}`}
+                        className={`text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.18em] uppercase sm:w-16 ${active ? "text-bronze" : "text-taupe"}`}
                       >
                         {f.label}
                       </span>
-                      <span className="font-serif text-[22px] sm:text-[26px] leading-none hidden sm:inline">
+                      <span className="font-serif text-[22px] sm:text-[26px] leading-none hidden lg:inline">
                         {f.name}
                       </span>
                       <span
-                        className={`ml-auto text-[12px] tracking-[0.1em] transition-opacity duration-300 ${active ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`}
+                        className={`sm:ml-auto text-[11px] sm:text-[12px] tracking-[0.08em] sm:tracking-[0.1em] transition-opacity duration-300 ${active ? "opacity-100" : "opacity-70 lg:opacity-0 lg:group-hover:opacity-50"}`}
                       >
                         {f.area}
                       </span>
@@ -1485,7 +1529,7 @@ function App() {
                 <p className="text-[15px] leading-[1.9] text-ink-muted max-w-[400px]">
                   {activeFloorData.desc}
                 </p>
-                <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3">
+                <div className="mt-8 grid grid-cols-1 min-[420px]:grid-cols-2 gap-x-6 gap-y-3">
                   {activeFloorData.features.map((feat) => (
                     <div
                       key={feat}
@@ -1511,7 +1555,7 @@ function App() {
 
             <div className="lg:col-span-8 reveal reveal-delay-1">
               <div className="bg-paper border border-line/70 p-5 sm:p-8 lg:p-10">
-                <div className="flex items-center justify-between gap-4 mb-6">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-6">
                   <p className="text-[11px] tracking-[0.2em] uppercase text-ink-muted">
                     Floor plan <span className="text-taupe mx-2">/</span>{" "}
                     {activeFloorData.label} level
@@ -1567,6 +1611,10 @@ function App() {
                 <div className="overflow-hidden bg-stone aspect-[4/5]">
                   <img
                     src={m.image}
+                    srcSet={m.srcSet}
+                    sizes={m.sizes}
+                    width={m.width}
+                    height={m.height}
                     alt={m.title}
                     className="w-full h-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02]"
                     loading="lazy"
@@ -1656,7 +1704,7 @@ function App() {
             </div>
 
             <div className="lg:col-span-7 reveal reveal-delay-1">
-              <div className="relative bg-[#232220] border border-paper/10 p-6 sm:p-10 lg:p-12 min-h-[420px] sm:min-h-[520px] overflow-hidden">
+              <div className="relative bg-[#232220] border border-paper/10 p-4 min-[420px]:p-6 sm:p-10 lg:p-12 min-h-[300px] min-[420px]:min-h-[420px] sm:min-h-[520px] overflow-hidden">
                 {/* stylized map */}
                 <svg
                   viewBox="0 0 800 520"
@@ -1971,7 +2019,7 @@ function App() {
                   <p className="text-[16px] leading-[1.8] text-ink-soft">
                     <a
                       href="mailto:studio@atelier-residences.com"
-                      className="hover:text-ink transition-colors border-b border-line hover:border-ink/40"
+                      className="hover:text-ink transition-colors border-b border-line hover:border-ink/40 break-words [overflow-wrap:anywhere]"
                     >
                       studio@atelier-residences.com
                     </a>

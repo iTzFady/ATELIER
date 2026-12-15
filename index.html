@@ -8,12 +8,17 @@
       name="description"
       content="ATELIER — a luxury architectural development studio crafting sculptural residences in harmony with landscape and light."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      href="/images/hero-1600.webp"
+      imagesrcset="/images/hero-800.webp 800w, /images/hero-1200.webp 1200w, /images/hero-1600.webp 1600w, /images/hero-2000.webp 2000w"
+      imagesizes="100vw"
+      fetchpriority="high"
+      type="image/webp"
     />
+    <link rel="preload" as="style" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
     <title>ATELIER — Space, Reimagined</title>
   </head>
   <body>

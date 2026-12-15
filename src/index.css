@@ -43,8 +43,17 @@ body {
   color: #1a1917;
 }
 
-img {
+img,
+svg {
   display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
 }
 
 /* subtle reveal */
@@ -197,4 +206,10 @@ textarea::placeholder {
     writing-mode: horizontal-tb;
     transform: none;
   }
+}
+
+/* render cost savings for offscreen sections */
+section:not(#top) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 900px;
 }

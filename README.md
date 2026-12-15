@@ -27,13 +27,15 @@ This project is a polished, single-page marketing site built to feel like a high
 - **[Vite 8](https://vite.dev/)** — dev server and build tool
 - **[Tailwind CSS v4](https://tailwindcss.com/)** — utility-first styling (via `@tailwindcss/vite`)
 - **[Oxlint](https://oxc.rs/)** — fast linting
-- **[Google Fonts](https://fonts.google.com/)** — *Cormorant Garamond* (serif) & *DM Sans* (sans)
+- **Self-hosted fonts** — *Cormorant Garamond* (serif) & *DM Sans* (sans), served locally as `woff2` (no Google Fonts runtime dependency)
 
 ## Project Structure
 
 ```text
 .
 ├── public/
+│   ├── fonts/           # Self-hosted woff2 fonts + fonts.css
+│   ├── images/          # Local responsive WebP images
 │   ├── favicon.svg
 │   └── icons.svg
 ├── src/
@@ -41,7 +43,7 @@ This project is a polished, single-page marketing site built to feel like a high
 │   ├── App.tsx          # Page composition & all sections
 │   ├── index.css        # Tailwind theme, base styles, animations
 │   └── main.tsx         # App entry
-├── index.html           # Document shell & font loading
+├── index.html           # Document shell & preload hints
 ├── vite.config.ts
 ├── tsconfig.json
 └── package.json
@@ -92,10 +94,10 @@ npm run lint
 
 ## Design Notes
 
-- **Typography:** Cormorant Garamond brings an editorial, architectural character to headings; DM Sans keeps body and UI legible and modern.
+- **Typography:** Cormorant Garamond brings an editorial, architectural character to headings; DM Sans keeps body and UI legible and modern. Fonts are self-hosted (`public/fonts/`) to avoid third-party requests.
 - **Color palette:** a warm, material palette (`paper`, `stone`, `taupe`, `bronze`, `ink`) defined as Tailwind v4 theme tokens in `src/index.css`.
 - **Motion:** hero entrance animations and scroll-triggered reveals use eased, transform/opacity-only transitions. Motion is disabled automatically when `prefers-reduced-motion: reduce` is set.
-- **Imagery:** photography is sourced from Unsplash (remote). Replace with project photography for production use.
+- **Imagery:** photography is served locally as responsive WebP assets (`public/images/`). Replace with project photography for production use.
 
 ## Deployment (Vercel)
 
